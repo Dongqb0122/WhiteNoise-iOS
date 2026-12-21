@@ -6,6 +6,7 @@ struct WhiteNoiseApp: App {
     @StateObject private var store = MixStore()
     @StateObject private var sleepTimer = SleepTimer.shared
     @StateObject private var pomodoro = PomodoroTimer()
+    @AppStorage("appTheme") private var themeRaw = AppTheme.obsidian.rawValue
 
     var body: some Scene {
         WindowGroup {
@@ -15,7 +16,7 @@ struct WhiteNoiseApp: App {
                 .environmentObject(sleepTimer)
                 .environmentObject(pomodoro)
                 .preferredColorScheme(.dark)
-                .tint(Color(red: 0.62, green: 0.55, blue: 1.0))
+                .tint(AppTheme.current(themeRaw).accent)
         }
     }
 }
@@ -75,7 +76,7 @@ struct MiniPlayerBar: View {
                             if sleepTimer.isActive {
                                 Label(formatTime(sleepTimer.remaining), systemImage: "moon.zzz.fill")
                                     .monospacedDigit()
-                                    .foregroundStyle(.purple)
+                                    .foregroundStyle(Color.accentColor)
                             }
                         }
                         .font(.caption)

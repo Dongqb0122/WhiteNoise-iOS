@@ -45,6 +45,7 @@ struct BreathingView: View {
     @State private var countdown = 0
     @State private var scale: CGFloat = 0.55
     @State private var cycles = 0
+    @AppStorage("appTheme") private var themeRaw = AppTheme.obsidian.rawValue
 
     private var currentStep: BreathStep? { running ? pattern.steps[stepIndex] : nil }
 
@@ -53,12 +54,13 @@ struct BreathingView: View {
             ScrollView {
                 VStack(spacing: 28) {
                     ZStack {
+                        let orbTint = AppTheme.current(themeRaw).accent
                         Circle()
-                            .fill(RadialGradient(colors: [Color.teal.opacity(0.65), Color.purple.opacity(0.35)],
-                                                 center: .center, startRadius: 10, endRadius: 160))
+                            .fill(RadialGradient(colors: [orbTint.opacity(0.45), orbTint.opacity(0.14), .clear],
+                                                 center: .center, startRadius: 10, endRadius: 155))
                             .frame(width: 280, height: 280)
                             .scaleEffect(scale)
-                            .blur(radius: 6)
+                            .blur(radius: 10)
                         Circle()
                             .frame(width: 280, height: 280)
                             .foregroundStyle(.clear)

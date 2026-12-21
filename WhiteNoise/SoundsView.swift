@@ -5,6 +5,7 @@ struct SoundsView: View {
     @EnvironmentObject var store: MixStore
     @State private var search = ""
     @State private var filter = "all"
+    @AppStorage("appTheme") private var themeRaw = AppTheme.obsidian.rawValue
 
     private let columns = [GridItem(.adaptive(minimum: 104), spacing: 12)]
 
@@ -21,10 +22,10 @@ struct SoundsView: View {
         func match(_ s: Sound) -> Bool { q.isEmpty || s.name.localizedCaseInsensitiveContains(q) || s.id.localizedCaseInsensitiveContains(q) }
         if filter == "fav" {
             let favs = SoundCatalog.allSounds.filter { store.isFavorite($0.id) && match($0) }
-            return [SoundSection(id: "fav", title: "收藏", icon: "star.fill", color: .yellow, sounds: favs)]
+            return [SoundSection(id: "fav", title: "收藏", icon: "star.fill", color: Color(red: 0.88, green: 0.77, blue: 0.48), sounds: favs)]
         }
         if filter == "active" {
-            return [SoundSection(id: "active", title: "正在播放", icon: "speaker.wave.2.fill", color: .green, sounds: mixer.activeSounds.filter(match))]
+            return [SoundSection(id: "active", title: "正在播放", icon: "speaker.wave.2.fill", color: Color(red: 0.50, green: 0.76, blue: 0.62), sounds: mixer.activeSounds.filter(match))]
         }
         return SoundCatalog.categories
             .filter { filter == "all" || $0.id == filter }
@@ -55,6 +56,24 @@ struct SoundsView: View {
             .navigationTitle("白噪音")
             .searchable(text: $search, prompt: "搜索 \(SoundCatalog.allSounds.count) 种声音")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        ForEach(AppTheme.allCases) { t in
+                            Button {
+                                Haptics.tap()
+                                themeRaw = t.rawValue
+                            } label: {
+                                if themeRaw == t.rawValue {
+                                    Label(t.title, systemImage: "checkmark")
+                                } else {
+                                    Text(t.title)
+                                }
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "circle.lefthalf.filled")
+                    }
+                }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button {
                         Haptics.tap(.medium)
@@ -137,10 +156,10 @@ struct SoundTile: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 14)
         .frame(maxWidth: .infinity, minHeight: 104)
-        .glassCard(cornerRadius: 22, tint: active ? sound.color.opacity(0.28) : nil, interactive: true)
+        .glassCard(cornerRadius: 22, tint: active ? sound.color.opacity(0.20) : nil, interactive: true)
         .overlay(alignment: .topTrailing) {
             if store.isFavorite(sound.id) {
-                Image(systemName: "star.fill").font(.caption2).foregroundStyle(.yellow).padding(8)
+                Image(systemName: "star.fill").font(.caption2).foregroundStyle(Color(red: 0.88, green: 0.77, blue: 0.48)).padding(8)
             }
         }
         .contextMenu {

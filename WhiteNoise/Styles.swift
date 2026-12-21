@@ -1,18 +1,122 @@
 import SwiftUI
 
+// MARK: - Ambient Theme
+enum AppTheme: String, CaseIterable, Identifiable {
+    case obsidian
+    case warm
+    case mist
+    case pure
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .obsidian: return "极简墨韵"
+        case .warm: return "暖夜微光"
+        case .mist: return "雾林静湖"
+        case .pure: return "深邃暗夜"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .obsidian: return "暗丝绒墨雾"
+        case .warm: return "微醺暖光"
+        case .mist: return "北欧暮林"
+        case .pure: return "极简纯黑"
+        }
+    }
+
+    var imageName: String? {
+        switch self {
+        case .obsidian: return "ThemeObsidian"
+        case .warm: return "ThemeWarm"
+        case .mist: return "ThemeMist"
+        case .pure: return nil
+        }
+    }
+
+    var accent: Color {
+        switch self {
+        case .obsidian: return Color(red: 0.78, green: 0.85, blue: 0.94)
+        case .warm: return Color(red: 0.89, green: 0.76, blue: 0.58)
+        case .mist: return Color(red: 0.64, green: 0.82, blue: 0.80)
+        case .pure: return Color(red: 0.72, green: 0.80, blue: 0.90)
+        }
+    }
+
+    var topScrim: Double {
+        switch self {
+        case .obsidian: return 0.20
+        case .warm: return 0.14
+        case .mist: return 0.64
+        case .pure: return 0
+        }
+    }
+
+    var midScrim: Double {
+        switch self {
+        case .obsidian: return 0.28
+        case .warm: return 0.22
+        case .mist: return 0.44
+        case .pure: return 0
+        }
+    }
+
+    var bottomScrim: Double {
+        switch self {
+        case .obsidian: return 0.40
+        case .warm: return 0.34
+        case .mist: return 0.50
+        case .pure: return 0
+        }
+    }
+
+    static func current(_ raw: String) -> AppTheme {
+        AppTheme(rawValue: raw) ?? .obsidian
+    }
+}
+
 // MARK: - Background
 struct AppBackground: View {
+    @AppStorage("appTheme") private var themeRaw = AppTheme.obsidian.rawValue
+
+    private var theme: AppTheme { AppTheme.current(themeRaw) }
+
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(red: 0.04, green: 0.06, blue: 0.16),
-                                    Color(red: 0.12, green: 0.07, blue: 0.26),
-                                    Color(red: 0.02, green: 0.12, blue: 0.20)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-            Circle().fill(Color.purple.opacity(0.35)).frame(width: 320).blur(radius: 90).offset(x: -140, y: -260)
-            Circle().fill(Color.blue.opacity(0.30)).frame(width: 300).blur(radius: 90).offset(x: 150, y: 120)
-            Circle().fill(Color.teal.opacity(0.20)).frame(width: 260).blur(radius: 80).offset(x: -100, y: 380)
+            LinearGradient(
+                colors: [
+                    Color(red: 0.05, green: 0.055, blue: 0.07),
+                    Color(red: 0.08, green: 0.09, blue: 0.11)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+
+            if let imageName = theme.imageName {
+                GeometryReader { proxy in
+                    Image(imageName)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                        .clipped()
+                }
+                .transition(.opacity)
+
+                LinearGradient(
+                    stops: [
+                        .init(color: Color(red: 0.04, green: 0.05, blue: 0.07).opacity(theme.topScrim), location: 0.0),
+                        .init(color: Color(red: 0.04, green: 0.05, blue: 0.07).opacity(theme.midScrim), location: 0.5),
+                        .init(color: Color(red: 0.03, green: 0.04, blue: 0.06).opacity(theme.bottomScrim), location: 1.0),
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
         }
         .ignoresSafeArea()
+        .animation(.easeInOut(duration: 0.35), value: themeRaw)
     }
 }
 
@@ -33,7 +137,7 @@ extension View {
                         }
                     }
                     .overlay(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .strokeBorder(.white.opacity(0.12), lineWidth: 0.8))
+                        .strokeBorder(.white.opacity(0.10), lineWidth: 0.8))
             }
         }
     }

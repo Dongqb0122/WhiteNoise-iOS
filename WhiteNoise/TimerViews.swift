@@ -47,6 +47,7 @@ struct SleepTimerPanel: View {
     @EnvironmentObject var sleepTimer: SleepTimer
     @EnvironmentObject var mixer: AudioMixer
     @AppStorage("fadeOutSeconds") private var fadeOutSeconds: Double = 30
+    @AppStorage("appTheme") private var themeRaw = AppTheme.obsidian.rawValue
     @State private var customHours = 0
     @State private var customMinutes = 40
     @State private var showCustom = false
@@ -56,9 +57,10 @@ struct SleepTimerPanel: View {
     var body: some View {
         VStack(spacing: 20) {
             ZStack {
-                ProgressRing(progress: sleepTimer.isActive ? sleepTimer.progress : 0, color: .purple)
+                let ringColor = AppTheme.current(themeRaw).accent
+                ProgressRing(progress: sleepTimer.isActive ? sleepTimer.progress : 0, color: ringColor)
                 VStack(spacing: 6) {
-                    Image(systemName: "moon.zzz.fill").font(.title2).foregroundStyle(.purple)
+                    Image(systemName: "moon.zzz.fill").font(.title2).foregroundStyle(ringColor)
                     Text(sleepTimer.isActive ? formatTime(sleepTimer.remaining) : "--:--")
                         .font(.system(size: 46, weight: .light, design: .rounded))
                         .monospacedDigit()
@@ -161,9 +163,9 @@ struct PomodoroPanel: View {
 
     private var phaseColor: Color {
         switch pomo.phase {
-        case .focus: return .orange
-        case .shortBreak: return .green
-        case .longBreak: return .teal
+        case .focus: return Color(red: 0.89, green: 0.68, blue: 0.48)
+        case .shortBreak: return Color(red: 0.52, green: 0.78, blue: 0.64)
+        case .longBreak: return Color(red: 0.54, green: 0.76, blue: 0.80)
         }
     }
 

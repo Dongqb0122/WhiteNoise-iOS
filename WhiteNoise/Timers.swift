@@ -229,7 +229,7 @@ final class PomodoroTimer: ObservableObject {
     private func scheduleNotification() {
         let center = UNUserNotificationCenter.current()
         let seconds = remaining
-        let title = phase == .focus ? "专注完成 🎉" : "休息结束"
+        let title = phase == .focus ? "专注完成" : "休息结束"
         let body = phase == .focus ? "休息一下吧，伸个懒腰。" : "准备开始下一轮专注。"
         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
             guard granted, seconds > 1 else { return }

@@ -29,7 +29,7 @@ enum SoundCatalog {
     }
 
     static let categories: [SoundCategory] = [
-        SoundCategory(id: "rain", name: "雨声", icon: "cloud.rain.fill", color: .blue, sounds: make("rain", [
+        SoundCategory(id: "rain", name: "雨声", icon: "cloud.rain.fill", color: Color(red: 0.50, green: 0.72, blue: 0.89), sounds: make("rain", [
             ("light-rain", "小雨", "cloud.drizzle.fill"),
             ("heavy-rain", "大雨", "cloud.heavyrain.fill"),
             ("thunder", "雷声", "cloud.bolt.rain.fill"),
@@ -39,7 +39,7 @@ enum SoundCatalog {
             ("rain-on-tent", "帐篷雨", "tent.fill"),
             ("rain-on-leaves", "叶上雨", "leaf.fill"),
         ])),
-        SoundCategory(id: "nature", name: "自然", icon: "leaf.fill", color: .green, sounds: make("nature", [
+        SoundCategory(id: "nature", name: "自然", icon: "leaf.fill", color: Color(red: 0.50, green: 0.76, blue: 0.62), sounds: make("nature", [
             ("river", "河流", "water.waves"),
             ("waves", "海浪", "water.waves"),
             ("campfire", "篝火", "flame.fill"),
@@ -53,7 +53,7 @@ enum SoundCatalog {
             ("droplets", "水滴", "drop.fill"),
             ("jungle", "丛林", "tree.circle.fill"),
         ])),
-        SoundCategory(id: "animals", name: "动物", icon: "pawprint.fill", color: .orange, sounds: make("animals", [
+        SoundCategory(id: "animals", name: "动物", icon: "pawprint.fill", color: Color(red: 0.86, green: 0.68, blue: 0.46), sounds: make("animals", [
             ("birds", "鸟鸣", "bird.fill"),
             ("seagulls", "海鸥", "bird"),
             ("crickets", "蟋蟀", "ant.fill"),
@@ -71,19 +71,19 @@ enum SoundCatalog {
             ("cows", "牛群", "pawprint"),
             ("sheep", "羊群", "cloud.fill"),
         ])),
-        SoundCategory(id: "noise", name: "噪音", icon: "waveform", color: .gray, sounds: make("noise", [
+        SoundCategory(id: "noise", name: "噪音", icon: "waveform", color: Color(red: 0.74, green: 0.77, blue: 0.82), sounds: make("noise", [
             ("white-noise", "白噪音", "waveform"),
             ("pink-noise", "粉红噪音", "waveform.path"),
             ("brown-noise", "棕色噪音", "waveform.path.ecg"),
         ], ext: "wav")),
-        SoundCategory(id: "binaural", name: "双耳节拍", icon: "headphones", color: .purple, sounds: make("binaural", [
+        SoundCategory(id: "binaural", name: "双耳节拍", icon: "headphones", color: Color(red: 0.68, green: 0.66, blue: 0.85), sounds: make("binaural", [
             ("binaural-delta", "Delta 深睡", "moon.zzz.fill"),
             ("binaural-theta", "Theta 冥想", "sparkles"),
             ("binaural-alpha", "Alpha 放松", "brain.head.profile"),
             ("binaural-beta", "Beta 专注", "brain"),
             ("binaural-gamma", "Gamma 灵感", "bolt.fill"),
         ], ext: "wav")),
-        SoundCategory(id: "places", name: "场所", icon: "building.2.fill", color: .yellow, sounds: make("places", [
+        SoundCategory(id: "places", name: "场所", icon: "building.2.fill", color: Color(red: 0.84, green: 0.74, blue: 0.52), sounds: make("places", [
             ("cafe", "咖啡馆", "cup.and.saucer.fill"),
             ("library", "图书馆", "books.vertical.fill"),
             ("office", "办公室", "building.2.fill"),
@@ -101,7 +101,7 @@ enum SoundCatalog {
             ("construction-site", "工地", "hammer.fill"),
             ("carousel", "旋转木马", "sparkles"),
         ])),
-        SoundCategory(id: "things", name: "物品", icon: "cube.fill", color: .teal, sounds: make("things", [
+        SoundCategory(id: "things", name: "物品", icon: "cube.fill", color: Color(red: 0.50, green: 0.76, blue: 0.75), sounds: make("things", [
             ("keyboard", "键盘", "keyboard.fill"),
             ("typewriter", "打字机", "keyboard"),
             ("clock", "时钟", "clock.fill"),
@@ -119,7 +119,7 @@ enum SoundCatalog {
             ("dryer", "烘干机", "dryer.fill"),
             ("windshield-wipers", "雨刮器", "windshield.front.and.wiper"),
         ])),
-        SoundCategory(id: "transport", name: "交通", icon: "tram.fill", color: .indigo, sounds: make("transport", [
+        SoundCategory(id: "transport", name: "交通", icon: "tram.fill", color: Color(red: 0.58, green: 0.68, blue: 0.86), sounds: make("transport", [
             ("train", "火车", "train.side.front.car"),
             ("inside-a-train", "车厢内", "train.side.middle.car"),
             ("airplane", "飞机客舱", "airplane"),
@@ -127,7 +127,7 @@ enum SoundCatalog {
             ("rowing-boat", "划船", "oar.2.crossed"),
             ("submarine", "潜水艇", "ferry.fill"),
         ])),
-        SoundCategory(id: "urban", name: "城市", icon: "building.fill", color: .pink, sounds: make("urban", [
+        SoundCategory(id: "urban", name: "城市", icon: "building.fill", color: Color(red: 0.82, green: 0.59, blue: 0.65), sounds: make("urban", [
             ("busy-street", "繁忙街道", "figure.walk"),
             ("traffic", "车流", "car.2.fill"),
             ("highway", "高速公路", "road.lanes"),
